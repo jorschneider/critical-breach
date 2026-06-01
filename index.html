@@ -1,0 +1,753 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1" />
+<title>The Critical Breach — A Museum of Acquisition Disappointment</title>
+<meta name="description" content="Eight exhibits in the gap between what the Pentagon promised Congress and what it delivered to the fleet — and what the pacing threat built in the same years. Every figure sourced to GAO, CBO, CRS, DOT&E, ONI, and the DoD." />
+<meta property="og:title" content="The Critical Breach" />
+<meta property="og:description" content="A museum of American defense-acquisition disappointment. Every figure sourced to GAO, CBO, CRS, DOT&E, ONI, and the DoD itself." />
+<meta property="og:type" content="website" />
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' fill='%23D8C9A8'/%3E%3Cg transform='rotate(-9 32 32)'%3E%3Crect x='9' y='22' width='46' height='20' rx='2' fill='none' stroke='%239E2B25' stroke-width='3'/%3E%3Ctext x='32' y='37' font-family='monospace' font-size='11' font-weight='700' text-anchor='middle' fill='%239E2B25'%3EBREACH%3C/text%3E%3C/g%3E%3C/svg%3E" />
+<link rel="preconnect" href="https://fonts.googleapis.com" />
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+<link href="https://fonts.googleapis.com/css2?family=Oswald:wght@300;400;500;600;700&family=Source+Serif+4:ital,opsz,wght@0,8..60,400;0,8..60,600;1,8..60,400&family=IBM+Plex+Mono:wght@400;500;600&display=swap" rel="stylesheet" />
+<style>
+  :root{
+    --manila:#D8C9A8;       /* dominant papery field */
+    --manila-dk:#CDBC95;    /* folder edge */
+    --card:#F4EEE0;         /* placard / reading column */
+    --ink:#1A1714;          /* body type */
+    --oxide:#9E2B25;        /* breach / stamp red */
+    --oxide-d:#7e201b;
+    --gao:#3E4F5C;          /* faded blue-gray headers/rules */
+    --olive:#5A5640;        /* china-contrast accent */
+    --olive-l:#6f6a4f;
+    --gray:#6B6356;         /* metadata / fine print */
+    --amber:#8a6d1f;        /* significant-breach zone */
+    --rule:rgba(26,23,20,.22);
+    --rule-2:rgba(26,23,20,.12);
+    --serif:"Source Serif 4",Georgia,serif;
+    --disp:"Oswald",sans-serif;
+    --mono:"IBM Plex Mono",ui-monospace,Menlo,monospace;
+  }
+  *{box-sizing:border-box}
+  html{scroll-behavior:smooth}
+  body{
+    margin:0;background-color:var(--manila);color:var(--ink);
+    font-family:var(--serif);font-size:18px;line-height:1.62;
+    -webkit-font-smoothing:antialiased;
+    background-image:
+      linear-gradient(var(--rule-2) 1px,transparent 1px),
+      linear-gradient(90deg,var(--rule-2) 1px,transparent 1px);
+    background-size:26px 26px;background-position:-1px -1px;
+  }
+  ::selection{background:var(--oxide);color:var(--card)}
+  a{color:var(--gao);text-decoration-thickness:1px;text-underline-offset:2px}
+  h1,h2,h3,h4{font-family:var(--disp);font-weight:600;line-height:1.06;margin:0;letter-spacing:.01em}
+  .mono{font-family:var(--mono)}
+  .wrap{max-width:1080px;margin:0 auto;padding:0 24px}
+  .narrow{max-width:760px}
+
+  /* ---------- fixed breach meter ---------- */
+  .meter{
+    position:fixed;top:0;left:0;right:0;z-index:60;
+    background:#22201b;color:#e9e2d2;border-bottom:2px solid var(--oxide-d);
+    font-family:var(--mono);
+  }
+  .meter-in{display:flex;align-items:center;gap:14px;max-width:1180px;margin:0 auto;padding:7px 20px}
+  .meter-tag{font-size:10px;letter-spacing:.14em;color:#b7ad97;white-space:nowrap;text-transform:uppercase}
+  .meter-tag b{color:#efe7d4;font-weight:600}
+  .meter-track{position:relative;flex:1;height:14px;background:#15140f;border:1px solid #3a382f;overflow:hidden}
+  .meter-fill{position:absolute;left:0;top:0;bottom:0;width:0;background:var(--gao);transition:width .55s cubic-bezier(.2,.7,.2,1),background-color .4s}
+  .meter-fill.sig{background:var(--amber)}
+  .meter-fill.crit{background:linear-gradient(90deg,var(--amber),var(--oxide) 60%)}
+  .tick{position:absolute;top:-3px;bottom:-3px;width:1px;background:#7a7768}
+  .tick.dash{background:repeating-linear-gradient(#cdbf9a 0 3px,transparent 3px 6px)}
+  .tick.solid{background:var(--oxide);width:2px;box-shadow:0 0 0 1px rgba(0,0,0,.3)}
+  .tick span{position:absolute;top:16px;left:2px;font-size:8.5px;letter-spacing:.1em;color:#9a917d;white-space:nowrap}
+  .meter-read{font-size:14px;font-weight:600;color:var(--card);min-width:118px;text-align:right;white-space:nowrap}
+  .meter-read.hot{color:#f0a59f}
+  @media(max-width:680px){
+    .meter-tag{display:none}
+    .meter-read{font-size:12px;min-width:96px}
+    .meter-in{padding:6px 14px;gap:10px}
+  }
+
+  /* ---------- folder-tab nav ---------- */
+  .tabs{position:sticky;top:30px;z-index:55;background:var(--manila-dk);
+    border-bottom:2px solid var(--ink);box-shadow:0 2px 0 var(--rule-2)}
+  .tabs-in{display:flex;gap:0;max-width:1180px;margin:0 auto;padding:0 12px;overflow-x:auto;scrollbar-width:none}
+  .tabs-in::-webkit-scrollbar{display:none}
+  .tab{flex:0 0 auto;font-family:var(--mono);font-size:11px;letter-spacing:.06em;
+    padding:8px 12px 7px;color:var(--gray);text-decoration:none;border:1px solid transparent;
+    border-bottom:none;white-space:nowrap;position:relative;top:2px;background:transparent;text-transform:uppercase}
+  .tab:hover{color:var(--ink)}
+  .tab.on{color:var(--ink);background:var(--card);border-color:var(--ink);
+    border-bottom-color:var(--card);top:0;padding-top:10px;font-weight:600}
+  .tab .rn{color:var(--oxide);font-weight:600;margin-right:5px}
+
+  main{margin-top:30px}
+
+  /* ---------- shared bits ---------- */
+  .sect{padding:72px 0;border-bottom:1px dashed var(--rule);scroll-margin-top:84px;position:relative}
+  .doc-ctrl{font-family:var(--mono);font-size:10.5px;letter-spacing:.1em;color:var(--gray);
+    text-transform:uppercase;display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap;
+    border-top:1px solid var(--rule-2);padding-top:10px;margin-top:30px}
+  .kicker{font-family:var(--mono);font-size:12px;letter-spacing:.22em;text-transform:uppercase;
+    color:var(--gao);margin-bottom:14px}
+  .stamp{display:inline-block;font-family:var(--disp);font-weight:700;letter-spacing:.06em;
+    text-transform:uppercase;color:var(--oxide);border:2.5px solid var(--oxide);
+    padding:3px 10px;transform:rotate(-4deg);opacity:.82;
+    box-shadow:inset 0 0 0 1px rgba(158,43,37,.25);mix-blend-mode:multiply;font-size:14px}
+  .stamp.blue{color:var(--gao);border-color:var(--gao)}
+  .stamp.ink{color:var(--ink);border-color:var(--ink)}
+  .stamp.sm{font-size:11px;padding:2px 7px;border-width:2px}
+
+  /* ---------- hero ---------- */
+  .hero{padding-top:78px;padding-bottom:64px}
+  .cover{background:var(--card);border:1.5px solid var(--ink);position:relative;
+    padding:46px 40px 30px;box-shadow:7px 9px 0 rgba(26,23,20,.16)}
+  .cover::before,.cover::after{content:"";position:absolute;width:16px;height:16px;border:1.5px solid var(--gray)}
+  .cover::before{top:10px;left:10px;border-right:none;border-bottom:none}
+  .cover::after{bottom:10px;right:10px;border-left:none;border-top:none}
+  .cover-top{display:flex;justify-content:space-between;font-family:var(--mono);font-size:11px;
+    letter-spacing:.12em;color:var(--gray);text-transform:uppercase;margin-bottom:30px;flex-wrap:wrap;gap:8px}
+  .titleblock{text-align:center}
+  .titleblock .pre{font-family:var(--mono);font-size:13px;letter-spacing:.34em;color:var(--oxide);text-transform:uppercase;margin-bottom:14px}
+  h1.big{font-size:clamp(46px,11vw,118px);font-weight:700;letter-spacing:.02em;line-height:.92;color:var(--ink)}
+  h1.big .br{color:var(--oxide)}
+  .titleblock .sub{font-family:var(--disp);font-weight:300;font-size:clamp(16px,2.4vw,23px);
+    letter-spacing:.04em;color:var(--gao);margin-top:16px;text-transform:uppercase}
+  .statute{font-family:var(--mono);font-size:13.5px;line-height:1.7;color:var(--ink);
+    max-width:640px;margin:30px auto 0;border-top:1px solid var(--rule);border-bottom:1px solid var(--rule);padding:16px 0}
+  .statute b{color:var(--oxide)}
+  .cover-stamp{position:absolute;top:18px;right:26px}
+  .lede{max-width:640px;margin:28px auto 0;text-align:center;font-family:var(--mono);font-size:13px;color:var(--gray);letter-spacing:.04em}
+  .src-creed{text-align:center;margin-top:22px;font-size:14.5px;color:var(--olive);font-style:italic}
+
+  /* ---------- memorandum / essay ---------- */
+  .memo{background:var(--card);border:1px solid var(--ink);padding:38px 42px;box-shadow:5px 6px 0 rgba(26,23,20,.12)}
+  .memo .lh{font-family:var(--mono);font-size:12px;letter-spacing:.08em;color:var(--gray);
+    border-bottom:1.5px solid var(--ink);padding-bottom:10px;margin-bottom:22px;text-transform:uppercase;
+    display:flex;justify-content:space-between;flex-wrap:wrap;gap:6px}
+  .memo h2{font-size:13px;font-family:var(--mono);letter-spacing:.16em;margin-bottom:18px;color:var(--ink);font-weight:600}
+  .memo p{margin:0 0 16px;text-align:justify;hyphens:auto}
+  .memo p:last-child{margin-bottom:0}
+  .pull{float:right;width:240px;margin:6px 0 16px 26px;border-left:3px solid var(--oxide);
+    padding:4px 0 4px 16px;font-family:var(--disp);font-weight:400;font-size:18px;line-height:1.34;color:var(--ink)}
+  .pull cite{display:block;font-family:var(--mono);font-style:normal;font-size:11px;color:var(--gray);margin-top:8px;letter-spacing:.04em}
+  @media(max-width:620px){.pull{float:none;width:auto;margin:18px 0}}
+
+  /* placard (how to read) */
+  .placard{background:var(--card);border:1px solid var(--ink);padding:30px 34px}
+  .placard h2{font-family:var(--disp);font-size:26px;color:var(--ink);margin-bottom:8px}
+  .placard .grid{display:grid;grid-template-columns:1fr 1fr;gap:0;margin:22px 0 6px;border:1px solid var(--rule)}
+  .placard .cell{padding:16px 18px}
+  .placard .cell:first-child{border-right:1px solid var(--rule);background:rgba(62,79,92,.06)}
+  .placard .cell:last-child{background:rgba(158,43,37,.05)}
+  .placard .lbl{font-family:var(--mono);font-size:12px;letter-spacing:.14em}
+  .placard .lbl.p{color:var(--gao)}
+  .placard .lbl.d{color:var(--oxide)}
+  .placard .creed{font-family:var(--mono);font-size:13px;color:var(--ink);border-top:1px dashed var(--rule);padding-top:14px;margin-top:14px}
+  @media(max-width:560px){.placard .grid{grid-template-columns:1fr}.placard .cell:first-child{border-right:none;border-bottom:1px solid var(--rule)}}
+
+  /* ---------- exhibits ---------- */
+  .exh{position:relative}
+  .exh-head{display:flex;align-items:flex-start;gap:18px;flex-wrap:wrap;margin-bottom:8px}
+  .exh-no{font-family:var(--mono);font-size:13px;letter-spacing:.16em;color:var(--oxide);font-weight:600;padding-top:8px}
+  .exh h2{font-size:clamp(28px,4.6vw,46px);color:var(--ink);flex:1;min-width:260px}
+  .exh .stamps{display:flex;gap:10px;flex-wrap:wrap;align-items:center;margin:4px 0 0}
+  .exh .nick{font-family:var(--serif);font-style:italic;font-size:19px;color:var(--olive);margin:10px 0 26px;max-width:760px}
+
+  .diptych{display:grid;grid-template-columns:1fr 1fr;border:1.5px solid var(--ink);background:var(--card);margin-bottom:0}
+  .col{padding:20px 22px 22px}
+  .col.p{border-right:1.5px solid var(--ink)}
+  .col-h{font-family:var(--disp);font-weight:600;letter-spacing:.1em;font-size:15px;text-transform:uppercase;
+    display:flex;align-items:center;gap:10px;padding-bottom:12px;margin-bottom:14px;border-bottom:1px solid var(--rule)}
+  .col.p .col-h{color:var(--gao)}
+  .col.d .col-h{color:var(--oxide)}
+  .col-h .yr{font-family:var(--mono);font-size:11px;letter-spacing:.06em;color:var(--gray);font-weight:400;margin-left:auto}
+  .row{font-family:var(--mono);font-size:13.5px;line-height:1.5;margin-bottom:13px;display:block}
+  .row:last-child{margin-bottom:0}
+  .row .k{display:block;font-size:10.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gray);margin-bottom:2px}
+  .row .v{color:var(--ink)}
+  .col.d .row .v b{color:var(--oxide);font-weight:600}
+  @media(max-width:620px){.diptych{grid-template-columns:1fr}.col.p{border-right:none;border-bottom:1.5px solid var(--ink)}}
+
+  .headline{background:#262019;color:#f1e9d8;border:1.5px solid var(--ink);border-top:none;padding:20px 24px;
+    font-family:var(--serif);font-size:18.5px;line-height:1.5}
+  .headline .hl-tag{font-family:var(--mono);font-size:10.5px;letter-spacing:.18em;color:#caa;display:block;margin-bottom:8px;text-transform:uppercase}
+  .headline b{color:#f3b6b0}
+
+  /* redaction reveal */
+  .redact{background:var(--ink);color:transparent;border-radius:1px;padding:0 4px;cursor:pointer;
+    transition:background-color .25s,color .25s;text-shadow:none;-webkit-tap-highlight-color:transparent}
+  .redact:hover,.redact:focus,.redact.on{background:rgba(26,23,20,.06);color:inherit;outline:none}
+  .quote{border-left:3px solid var(--oxide);background:rgba(158,43,37,.05);padding:14px 18px;margin:18px 0 0;
+    font-family:var(--disp);font-weight:400;font-size:20px;line-height:1.32;color:var(--ink)}
+  .quote .rdnote{font-family:var(--mono);font-size:10px;letter-spacing:.1em;color:var(--gray);text-transform:uppercase;display:block;margin-bottom:8px}
+  .quote cite{display:block;font-family:var(--mono);font-style:normal;font-size:11.5px;color:var(--gray);margin-top:10px;letter-spacing:.03em}
+
+  .china{border:1px solid var(--olive);border-left:5px solid var(--olive);background:rgba(90,86,64,.07);
+    padding:16px 20px;margin-top:18px}
+  .china .ch-h{font-family:var(--mono);font-size:11px;letter-spacing:.16em;color:var(--olive);text-transform:uppercase;
+    display:flex;align-items:center;gap:8px;margin-bottom:8px;font-weight:600}
+  .china .ch-h::before{content:"";width:22px;height:2px;background:var(--olive)}
+  .china p{margin:0;font-size:16px;line-height:1.55}
+  .china b{color:var(--olive-l)}
+
+  details.sources{margin-top:16px;border:1px solid var(--rule);background:rgba(244,238,224,.5)}
+  details.sources>summary{font-family:var(--mono);font-size:11.5px;letter-spacing:.1em;text-transform:uppercase;
+    color:var(--gao);cursor:pointer;padding:11px 16px;list-style:none;user-select:none}
+  details.sources>summary::-webkit-details-marker{display:none}
+  details.sources>summary::before{content:"▸ ";color:var(--oxide)}
+  details.sources[open]>summary::before{content:"▾ "}
+  .srclist{padding:4px 16px 16px;display:grid;gap:9px}
+  .srcrow{font-family:var(--mono);font-size:12px;line-height:1.45;display:flex;gap:10px;align-items:baseline}
+  .srcrow .body{flex:0 0 auto;font-weight:600;font-size:10px;letter-spacing:.08em;color:var(--card);
+    background:var(--gao);padding:1px 6px;border-radius:2px;text-transform:uppercase}
+  .srcrow .body.csis{background:var(--olive)}
+  .srcrow .body.dote{background:var(--oxide)}
+  .srcrow a{color:var(--ink)}
+  .srcrow .yr{color:var(--gray)}
+
+  /* magazine-depth viz (LRASM) */
+  .mag{border:1.5px solid var(--ink);background:var(--card);margin-top:18px;padding:18px 20px}
+  .mag-h{display:flex;justify-content:space-between;align-items:baseline;flex-wrap:wrap;gap:8px;margin-bottom:6px}
+  .mag-h .t{font-family:var(--disp);font-weight:600;letter-spacing:.08em;text-transform:uppercase;font-size:15px;color:var(--ink)}
+  .mag-h .day{font-family:var(--mono);font-size:12px;color:var(--oxide);letter-spacing:.06em}
+  .mag-sub{font-family:var(--mono);font-size:11.5px;color:var(--gray);margin-bottom:12px}
+  .tally{display:flex;flex-wrap:wrap;gap:2px;line-height:0}
+  .tk{width:5px;height:13px;background:var(--gao);display:inline-block;transition:background-color .5s,opacity .5s}
+  .tk.spent{background:transparent;box-shadow:inset 0 0 0 1px rgba(26,23,20,.18);opacity:.5}
+  .mag-foot{font-family:var(--mono);font-size:12px;color:var(--ink);margin-top:14px;border-top:1px dashed var(--rule);padding-top:12px}
+  .mag-foot b{color:var(--oxide)}
+  .plarf{margin-top:12px;font-family:var(--mono);font-size:11.5px;color:var(--olive);letter-spacing:.03em}
+  .plarf .blk{display:inline-block;width:100%;height:16px;background:repeating-linear-gradient(90deg,var(--olive) 0 6px,#6f6a4f 6px 7px);margin-top:5px;opacity:.85}
+
+  /* ---------- closing ---------- */
+  .closing{background:#262019;color:#efe7d6;border-top:3px solid var(--oxide)}
+  .closing .wrap{padding-top:78px;padding-bottom:78px}
+  .closing .kicker{color:#caa}
+  .closing h2{font-size:clamp(30px,5vw,52px);color:#fff;margin-bottom:24px}
+  .closing p{font-size:20px;line-height:1.62;max-width:780px}
+  .closing p b{color:#f3b6b0}
+  .closing .rule{width:80px;height:3px;background:var(--oxide);margin:0 0 26px}
+
+  /* ---------- footer ---------- */
+  footer{background:var(--manila);padding:46px 0 70px}
+  .fnote{font-family:var(--mono);font-size:11.5px;line-height:1.7;color:var(--gray);
+    border:1px dashed var(--rule);padding:18px 20px;letter-spacing:.04em}
+  .fnote .acc{color:var(--oxide);font-weight:600}
+  .fnote .wink{color:var(--ink);display:block;margin-top:12px;border-top:1px solid var(--rule-2);padding-top:12px}
+  .fnote .meta{display:block;margin-top:14px;color:var(--gray);font-size:10.5px}
+
+  @media(prefers-reduced-motion:reduce){*{transition:none!important;scroll-behavior:auto!important}}
+</style>
+</head>
+<body>
+
+<!-- ============ FIXED BREACH METER ============ -->
+<div class="meter" role="status" aria-live="polite" aria-label="Cumulative unit-cost growth meter">
+  <div class="meter-in">
+    <div class="meter-tag" id="meterTag"><b>BREACH METER</b> · UNIT-COST GROWTH OVER BASELINE</div>
+    <div class="meter-track" aria-hidden="true">
+      <div class="meter-fill" id="meterFill"></div>
+      <div class="tick dash" style="left:10%"><span>+15% SIGNIFICANT</span></div>
+      <div class="tick solid" style="left:16.67%"><span>+25% CRITICAL</span></div>
+    </div>
+    <div class="meter-read" id="meterRead">+0%</div>
+  </div>
+</div>
+
+<!-- ============ TAB NAV ============ -->
+<nav class="tabs" aria-label="Exhibit navigation">
+  <div class="tabs-in" id="tabsIn"></div>
+</nav>
+
+<main>
+
+<!-- ============ HERO ============ -->
+<section class="sect hero" id="top">
+  <div class="wrap">
+    <div class="cover">
+      <div class="cover-stamp"><span class="stamp">Critical Breach</span></div>
+      <div class="cover-top">
+        <span>ACC. 2026-NMC-001</span>
+        <span>DECLASSIFIED · FOR PUBLIC EXHIBITION</span>
+      </div>
+      <div class="titleblock">
+        <div class="pre">A Museum of Acquisition Disappointment</div>
+        <h1 class="big">THE CRITICAL<br><span class="br">BREACH</span></h1>
+        <div class="sub">Eight exhibits in the gap between promised and delivered</div>
+        <div class="statute mono">
+          <b>10 U.S.C. § 4375</b> (formerly § 2433), the Nunn-McCurdy Act, 1982. A <b>SIGNIFICANT</b> breach: a major program's unit cost grows ≥15% over the current baseline (or ≥30% over the original). A <b>CRITICAL</b> breach: ≥25% (or ≥50% over the original) — which by law terminates the program unless the Secretary certifies it to Congress.
+        </div>
+        <p class="lede mono">The United States wrote a legal definition for disappointment, with a paperwork trigger. This is the museum of what set it off.</p>
+        <p class="src-creed">Every figure on these walls is traced to a primary document — GAO, CBO, CRS, DOT&amp;E, ONI, and the Department of Defense itself.</p>
+      </div>
+      <div class="doc-ctrl">
+        <span>OFFICE OF THE CURATOR · ACQUISITION RECORDS</span>
+        <span>SHEET 1 OF 1 · NMC-001</span>
+      </div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ THESIS MEMO ============ -->
+<section class="sect" id="memo">
+  <div class="wrap narrow">
+    <div class="kicker">Curator's Statement</div>
+    <div class="memo">
+      <div class="lh"><span>MEMORANDUM FOR THE RECORD</span><span>SUBJ: WHY A MUSEUM OF DISAPPOINTMENT</span></div>
+      <div class="pull">
+        “There are reasons for this cost growth, but there are also no excuses.”
+        <cite>— Hon. William LaPlante, USD(A&amp;S), on Sentinel, 8 July 2024</cite>
+      </div>
+      <p>In 1982 Congress required the Pentagon to formally notify the legislature whenever a weapons program's unit cost runs past a threshold. Sit with that. American defense acquisition disappoints so reliably that the disappointment has a statute, a definition, and a form to fill out.</p>
+      <p>This museum takes that word literally. But the thesis is not that these programs failed because anyone was stupid or corrupt. Almost everyone in this building was smart, earnest, and locally rational — the engineer who ran development concurrent with construction to save schedule, the admiral who added a requirement to close a real gap, the member who protected a supplier in their district, the contractor who optimized exactly the contract the government wrote.</p>
+      <p>Each decision made sense in its own office. Summed across decades, they produce a system that delivers exquisite, late, half-available hardware in single digits — while the pacing threat delivers adequate hardware by the hundred. The disappointment is structural, not incidental. That is what makes it profound, and what makes it unfixable by firing anyone.</p>
+      <div class="doc-ctrl"><span>ACC. 2026-NMC-001</span><span>RECORD COPY</span></div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ HOW TO READ ============ -->
+<section class="sect" id="howto">
+  <div class="wrap narrow">
+    <div class="kicker">Visitor's Guide</div>
+    <div class="placard">
+      <h2>How to read an exhibit</h2>
+      <p>Each exhibit is a single program, presented as a diptych. The breach meter pinned to the top of your screen advances as you descend.</p>
+      <div class="grid">
+        <div class="cell">
+          <div class="lbl p">◄ PROMISED</div>
+          <p style="margin:.5em 0 0;font-size:15px">What the program was sold as — to Congress, in the budget, at the baseline. Dated to the year it was promised.</p>
+        </div>
+        <div class="cell">
+          <div class="lbl d">DELIVERED ►</div>
+          <p style="margin:.5em 0 0;font-size:15px">What reached the fleet — the cost, the slips, the cut quantity, the capability that breached. With the citation.</p>
+        </div>
+      </div>
+      <p style="font-size:15px;color:var(--gray)">Each exhibit closes with a <strong style="color:var(--olive)">China contrast</strong> — what the pacing threat built in the same years — and a <strong>Sources</strong> drawer. Damning quotes sit under <span class="redact on" style="cursor:default">redaction bars</span>; nothing here was ever secret, only disappointing.</p>
+      <div class="creed">EVIDENTIARY STANDARD: If a number cannot be traced to a primary document, it is not on the wall.</div>
+    </div>
+  </div>
+</section>
+
+<!-- ============ EXHIBITS (rendered) ============ -->
+<div id="exhibits"></div>
+
+<!-- ============ CLOSING ============ -->
+<section class="sect closing" id="closing">
+  <div class="wrap narrow">
+    <div class="kicker">Closing Argument</div>
+    <div class="rule"></div>
+    <h2>There is no villain in this building.</h2>
+    <p>Walk back through the hall and notice what you will <b>not</b> find: a villain. No one in these eight rooms was stupid. The engineer who ran technology development concurrent with construction was trying to save schedule. The admiral who added the 511th design change was closing a real capability gap. The member who fought for the supplier in their district was doing the job their constituents elected them to do. The contractor optimized exactly the contract the government wrote.</p>
+    <p>Every decision was locally rational. They sum to a Navy with <b>no more ships than in 2003</b>, a <b>$2 trillion fighter the Pentagon plans to fly less</b>, two main guns with <b>nothing to fire</b>, and an anti-ship magazine that <b>empties in a week</b>. Meanwhile the pacing threat — facing none of these incentives — poured 320 silos, launched ten nuclear submarines to our seven, and built shipyards we measure in multiples of 230.</p>
+    <p>Nunn-McCurdy gave the disappointment a name and a paperwork trigger. It never gave it a cure — because the disappointment was never a bug in the system. <b>It is the system, performing exactly as designed.</b></p>
+    <div class="doc-ctrl" style="border-color:rgba(239,231,214,.18);color:#b7ad97">
+      <span>END OF EXHIBITION</span><span>ACC. 2026-NMC-001</span>
+    </div>
+  </div>
+</section>
+
+</main>
+
+<!-- ============ FOOTER ============ -->
+<footer>
+  <div class="wrap narrow">
+    <div class="fnote">
+      <span class="acc">DOCUMENT CONTROL — ACC. 2026-NMC-001</span><br>
+      Compiled from public-record sources: U.S. Government Accountability Office (GAO), Congressional Budget Office (CBO), Congressional Research Service (CRS), Director of Operational Test &amp; Evaluation (DOT&amp;E), Office of Naval Intelligence (ONI), the DoD China Military Power Report, and the Center for Strategic &amp; International Studies (CSIS). Figures reflect the public record as of mid-2026. The ONI shipbuilding-capacity figure is drawn from a 2023 unclassified briefing slide the Navy itself describes as a non-definitive "living document"; it is presented here as a U.S.-government estimate, not a precise measurement.
+      <span class="wink">EXHIBIT PREPARED TO SPECIFICATION. INTENDED EFFECT ON VIEWER: PROFOUND DISAPPOINTMENT. STATUS: NOMINAL. — the one program in the building that delivered exactly what was promised, on spec, on schedule. Reviewed J.S.</span>
+      <span class="meta">No optimism module. No call to action. The museum does not editorialize past the evidence.</span>
+    </div>
+  </div>
+</footer>
+
+<script>
+/* ============================================================
+   THE CRITICAL BREACH — exhibit data + behavior
+   Every figure honors the fact-check verdicts (availability vs
+   mission-capable, ONI "living document" caveat, ship-name fix,
+   missile counts not launcher counts, accounting-basis notes).
+   ============================================================ */
+const EXHIBITS = [
+  {
+    id:"f35", rn:"I", tab:"F-35",
+    title:"F-35 Lightning II",
+    nick:"The Trillion-Dollar Hangar Queen — the most expensive program in history, planned to fly less.",
+    stamps:[{t:"In Service",k:"ink"},{t:"+93% Unit Cost",k:""}],
+    meter:{label:"F-35 — UNIT-COST GROWTH (GAO, 2012)", read:"+93%", pct:93},
+    promised:[
+      {k:"Cost / jet (2001)",v:"~$40–50M — an affordable, common stealth fighter (SecAF James Roche)"},
+      {k:"Operating cost",v:"~$4.1M / jet / year; a $25,000 / flight-hour goal (CAPE)"},
+      {k:"Program total (2001)",v:"~$200B"},
+    ],
+    delivered:[
+      {k:"Lifecycle cost",v:"<b>Over $2 trillion</b> — sustainment alone ~$1.58T (up 44% since 2018) as service life stretched 2077 → 2088"},
+      {k:"DoD's fix for rising cost",v:"<b>Fly the fleet ~21% less</b> (GAO-24-106703)"},
+      {k:"Operating cost",v:"~$6.6M / jet / yr vs the $4.1M target — so the target was relaxed to $6.8M"},
+      {k:"Flight-hour cost",v:"never hit $25K; CBO puts the F-35A in the <b>mid-$30,000s</b>"},
+      {k:"Readiness",v:"air-vehicle availability ~50% in FY2024, ~17 pts below requirement; F-35A mission-capable ~51.5%"},
+      {k:"Deliveries (2024)",v:"all 110 jets late (avg <b>238 days</b>); all 123 engines late"},
+    ],
+    quote:{t:"The military plans to fly the F-35 less — to save money.", note:"GAO WatchBlog, 2024 — reveal", cite:"GAO-24-106703, “Costs Continue to Rise While Planned Use and Availability Have Decreased”"},
+    headline:"The most expensive weapons program in history will cost <b>over $2 trillion</b> through 2088 — and the Pentagon's answer to its rising bills is to fly the jets <b>about 21% less</b>. Spend more; fly less.",
+    china:"China's J-20 stealth fleet grew from ~195 (2024) to <b>300+</b> (Sept 2025) — Janes assesses ~70–80/yr, other analysts ~100–120/yr — with the new J-35 entering the mix. Broader PRC fighter output is an <em>assessed capacity</em> of 300–400/yr (Dahm/Mitchell). Lockheed did rebound to a record <b>191</b> F-35s in 2025 — but that was clearing a backlog of stored jets, not surge capacity. The political-engineering moat holds: ~900 suppliers across ~45 states is why the program cannot be cancelled.",
+    sources:[
+      {b:"GAO",t:"F-35 Sustainment: Costs Continue to Rise (GAO-24-106703)",y:"2024",u:"https://www.gao.gov/products/gao-24-106703"},
+      {b:"GAO",t:"Actions Needed to Address Late Deliveries (GAO-25-107632)",y:"2025",u:"https://www.gao.gov/products/gao-25-107632"},
+      {b:"DOTE",t:"DOT&E FY2024 Annual Report — F-35 JSF",y:"2024",u:"https://www.dote.osd.mil/Portals/97/pub/reports/FY2024/dod/2024f-35jsf.pdf"},
+      {b:"CBO",t:"Availability, Use, and O&S Costs of F-35 Aircraft",y:"2025",u:"https://www.cbo.gov/publication/61482"},
+      {b:"GAO",t:"Joint Strike Fighter — unit cost up 93% over baseline (GAO-12-437)",y:"2012",u:"https://www.gao.gov/products/gao-12-437"},
+    ],
+  },
+  {
+    id:"zumwalt", rn:"II", tab:"Zumwalt",
+    title:"Zumwalt-class Destroyer",
+    nick:"The Gun With No Bullets — a stealth land-attack destroyer whose signature weapon never got ammunition.",
+    stamps:[{t:"Nunn-McCurdy",k:""},{t:"+81%",k:""},{t:"3 of 32",k:"ink"}],
+    meter:{label:"DDG-1000 — UNIT-COST GROWTH (Young memo, 2009)", read:"+81%", pct:81},
+    promised:[
+      {k:"Quantity",v:"32 land-attack destroyers"},
+      {k:"Cost / ship (1998)",v:"~$1.3B"},
+      {k:"Main battery",v:"two 155mm Advanced Gun Systems firing guided LRLAP rounds to ~83 nm"},
+      {k:"Round cost target",v:"$35,000"},
+    ],
+    delivered:[
+      {k:"Quantity",v:"<b>3</b> — collapsed 32 → 24 → 7 → 3"},
+      {k:"Cost / ship",v:"<b>$5.964B</b>, 81% over estimate (2009 Young memo) → Nunn-McCurdy critical breach; ~$8B/ship incl. sunk R&D"},
+      {k:"LRLAP round",v:"reached <b>$800K–$1M+</b> — about the price of a Tomahawk"},
+      {k:"Ammunition",v:"<b>cancelled Nov 2016</b>, ~2 weeks after commissioning USS Zumwalt"},
+      {k:"Result",v:"two main guns per ship, <b>zero rounds</b> — guns now being removed for hypersonic tubes"},
+    ],
+    quote:{t:"New Warship's Big Guns Have No Bullets.", note:"Defense News headline, Nov 2016 — reveal", cite:"FY2015 bought just 150 LRLAP rounds for $113M against a planned buy of “thousands.”"},
+    headline:"The Navy commissioned USS Zumwalt on 15 Oct 2016. Roughly <b>two weeks later it cancelled the only ammunition the ship's two main guns could fire</b>, once each guided round hit an estimated $800,000–$1,000,000+. The guns sat empty until the Navy began ripping them out in 2023.",
+    china:"While the U.S. fielded <b>3</b> Zumwalts, the PLA Navy serially produced the Type 055 “Renhai” cruiser — 12,000+ tons, 112 VLS cells — <b>8 in active service by end-2022</b> and roughly 10 completed by 2024, at far lower unit cost. The Zumwalt is the inverse of the Chinese model: maximal exquisiteness, minimal quantity, a signature weapon that never reached the fleet.",
+    sources:[
+      {b:"DefNews",t:"New Warship's Big Guns Have No Bullets",y:"2016",u:"https://www.defensenews.com/breaking-news/2016/11/07/new-warships-big-guns-have-no-bullets/"},
+      {b:"CRS",t:"Navy DDG-51 & DDG-1000 Destroyer Programs (RL32109)",y:"2024",u:"https://sgp.fas.org/crs/weapons/RL32109.pdf"},
+      {b:"GAO",t:"Cost to Deliver Zumwalt-Class Likely to Exceed Budget (GAO-08-804)",y:"2008",u:"https://www.gao.gov/products/gao-08-804"},
+      {b:"USNI",t:"Navy Requires $450M More to Complete Zumwalt-Class",y:"2016",u:"https://news.usni.org/2016/04/06/navy-requires-450-million-more-to-complete-zumwalt-class-due-to-shipyard-performance"},
+    ],
+  },
+  {
+    id:"lcs", rn:"III", tab:"LCS",
+    title:"Littoral Combat Ship",
+    nick:"“Little Crappy Ship” — cheap, fast, and modular: it delivered none of the three.",
+    stamps:[{t:"+138% Cost",k:""},{t:"Early Disposal",k:""}],
+    meter:{label:"LCS — SEAFRAME COST GROWTH ($220M → ~$524M)", read:"+138%", pct:138},
+    promised:[
+      {k:"Cost / seaframe",v:"a hard <b>$220M cap</b>"},
+      {k:"Speed",v:"40+ knots"},
+      {k:"Mission packages",v:"“plug-and-fight” ASW / MCM / SUW, bought in volume"},
+      {k:"Quantity",v:"52 ships"},
+    ],
+    delivered:[
+      {k:"Cost / seaframe",v:"more than doubled — FY2019 buys averaged <b>$523.7M</b>"},
+      {k:"Lifetime O&S",v:"$38B (2011) → <b>over $60B</b> (2018); ProPublica pegs total program ~$100B"},
+      {k:"Mission packages",v:"ASW package <b>cancelled 2022</b> (its own Nunn-McCurdy breach)"},
+      {k:"Survivability",v:"DOT&E: “not expected to be survivable in a hostile combat environment”"},
+      {k:"Quantity",v:"52 → 40 (2015) → <b>35</b>; last ship (USS Cleveland) commissioned May 2026"},
+      {k:"Service life",v:"USS Little Rock & Detroit decommissioned 2023 after just <b>6 and 7 years</b> of a 25-year life"},
+    ],
+    quote:{t:"The LCS does not provide the lethality or survivability needed in a high-end fight.", note:"The Navy's own words — reveal", cite:"via ProPublica, 2023. DOT&E reached the same conclusion in 2011."},
+    headline:"A ship promised at <b>$220 million</b> apiece cost about <b>$524 million</b> for the final buy — and the Navy decommissioned USS Little Rock and USS Detroit on 29 Sept 2023 after just <b>6 and 7 years</b>, roughly two decades short of their design life, partly over a chronic combining-gear defect.",
+    china:"While the U.S. retired barely-used $500M frigate-substitutes whose modules never worked, the PLA Navy became the world's largest by hull count — <b>370+ battle-force ships</b>, projected ~395 by 2025 (DoD 2024 CMPR) — fielding 40+ Type 054-family frigates that carry working ASW, air-defense, and anti-surface weapons.",
+    sources:[
+      {b:"GAO",t:"LCS: Significant Operational Challenges (GAO-22-105387)",y:"2022",u:"https://www.gao.gov/products/gao-22-105387"},
+      {b:"USNI",t:"Navy to Decommission USS Little Rock, USS Detroit",y:"2023",u:"https://news.usni.org/2023/09/27/navy-to-decommission-littoral-combat-ships-uss-little-rock-uss-detroit-this-week"},
+      {b:"CRS",t:"Navy LCS Program: Background and Issues (RL33741)",y:"2018",u:"https://www.everycrsreport.com/reports/RL33741.html"},
+      {b:"misc",t:"ProPublica — 8 Things About the Failed LCS Program",y:"2023",u:"https://www.propublica.org/article/navy-littoral-combat-ship-takeaways"},
+    ],
+  },
+  {
+    id:"ford", rn:"IV", tab:"Ford",
+    title:"Gerald R. Ford-class Carrier",
+    nick:"The Catapult That Couldn't — a $13B supercarrier that fought its own launch and landing gear for years.",
+    stamps:[{t:"+23% Cost",k:""},{t:"AAG: 3% of Spec",k:""}],
+    meter:{label:"CVN-78 — PROCUREMENT COST GROWTH (GAO-17-575)", read:"+23%", pct:23},
+    promised:[
+      {k:"Cost cap",v:"$12.887B (FY2014 NDAA) vs an FY2008 estimate of ~$10.489B"},
+      {k:"EMALS catapult",v:"4,166 mean cycles between failure"},
+      {k:"Arresting gear (AAG)",v:"16,500 mean cycles between failure"},
+      {k:"Weapons elevators",v:"11 electromagnetic elevators → 33% higher sortie rate"},
+    ],
+    delivered:[
+      {k:"Cost",v:"~$12.9B (+23%, GAO-17-575); total procurement reached ~$13.3B once outfitting is counted"},
+      {k:"AAG reliability (FY22)",v:"<b>460 cycles vs 16,500 required — under 3% of spec</b>"},
+      {k:"EMALS reliability (FY22)",v:"614 vs 4,166 required — 15% of spec"},
+      {k:"Weapons elevators",v:"commissioned 2017 with <b>0 of 11</b> certified; last not turned over until Dec 2021"},
+      {k:"First deployment",v:"Oct 2022 — five-plus years after commissioning"},
+    ],
+    quote:{t:"…an infinitesimal chance of completing the 4-day surge.", note:"DOT&E on the arresting gear, 2016 — reveal", cite:"DOT&E FY2016: AAG at ~25 mean cycles between failure against a 16,500 requirement."},
+    headline:"In FY2022 operational testing the Ford's Advanced Arresting Gear achieved <b>460 mean cycles between mission failures against a 16,500 requirement — under 3% of spec</b> — and EMALS hit 614 against 4,166. DOT&E called their reliability the single greatest risk to the ship passing operational testing.",
+    china:"China commissioned its first electromagnetic-catapult carrier — the ~80,000-ton <b>Type 003 Fujian</b> — on 5 Nov 2025, with Xi Jinping present, after demonstrating catapult launches of the J-15T, J-35, and KJ-600 in September. For eight years the Ford was the only EMALS carrier afloat anywhere; now there are two, and the pacing threat built one of them.",
+    sources:[
+      {b:"GAO",t:"Ford-Class: Follow-On Ships Need Better Cost Estimates (GAO-17-575)",y:"2017",u:"https://www.gao.gov/products/gao-17-575"},
+      {b:"DOTE",t:"DOT&E FY2023 Annual Report — CVN-78 Gerald R. Ford",y:"2024",u:"https://www.dote.osd.mil/Portals/97/pub/reports/FY2023/navy/2023cvn78.pdf"},
+      {b:"USNI",t:"HII Delivers Final Advanced Weapons Elevator Aboard Ford",y:"2021",u:"https://news.usni.org/2021/12/23/hii-delivers-final-advanced-weapons-elevator-aboard-uss-gerald-r-ford"},
+      {b:"CSIS",t:"How Advanced Is China's Type 003 Fujian Carrier?",y:"2025",u:"https://chinapower.csis.org/china-type-003-fujian-aircraft-carrier/"},
+    ],
+  },
+  {
+    id:"constellation", rn:"V", tab:"Constellation",
+    title:"Constellation-class Frigate",
+    nick:"“Franken-FREMM” — a deliberately low-risk buy off a proven design, cancelled with zero frigates delivered.",
+    stamps:[{t:"Cancelled 2025",k:""},{t:"+40% (CBO)",k:""}],
+    meter:{label:"FFG-62 — LEAD-SHIP COST OVER NAVY EST. (CBO)", read:"+40% · CANCELLED", pct:40},
+    promised:[
+      {k:"Approach (2020)",v:"low-risk: a proven FREMM “parent design” ~85% complete; add the Navy's 15%, go straight to build"},
+      {k:"Cost",v:"lead ship $1,281M; follow-ons ~$940M each; ~20 ships for ~$22B"},
+      {k:"Lead-ship delivery",v:"2026"},
+    ],
+    delivered:[
+      {k:"Commonality",v:"511 design changes cut FREMM commonality from ~85% to <b>~15%</b> — GAO: “distant cousins”"},
+      {k:"Weight / size",v:"23 ft longer; <b>759 metric tons (~13%) overweight</b> (Navy, Oct 2024)"},
+      {k:"Cost warning",v:"CBO (2020) pegged the lead ship ~$1.6B — <b>40% over</b> the Navy's estimate"},
+      {k:"Schedule",v:"lead-ship delivery slipped 2026 → <b>late 2029</b> (3 years)"},
+      {k:"Outcome",v:"<b>cancelled 25 Nov 2025</b> with the lead ship ~10–12% built; FFG-62 & FFG-63 to be finished, four hulls cancelled — zero delivered"},
+    ],
+    quote:{t:"It's 15 percent the original design, and 85 percent add-ons.", note:"Rep. Rob Wittman — reveal", cite:"Sea-Air-Space 2025. The plan had been “85 percent complete… then go right to construction.”"},
+    headline:"A “low-risk, 85%-complete parent design” became <b>15% common</b> with its FREMM parent after 511 Navy design changes — GAO said the two now “resemble nothing more than distant cousins” — and the Navy cancelled the program on 25 Nov 2025 with the lead ship only <b>~10–12% built</b>, three years late, and <b>zero frigates delivered</b>.",
+    china:"In the years the U.S. could not finish a single frigate off a “proven” design, the PLA Navy commissioned ~30 Type 054A frigates (2008–2019) and built 40-plus across the family — and has out-built the U.S. in destroyers by roughly two-to-one in recent years. The scale of that gap is the subject of the final exhibit.",
+    sources:[
+      {b:"GAO",t:"Navy Frigate: Unstable Design Has Stalled Construction (GAO-24-106546)",y:"2024",u:"https://www.gao.gov/products/gao-24-106546"},
+      {b:"USNI",t:"Navy Cancels Constellation-Class Frigate Program",y:"2025",u:"https://news.usni.org/2025/11/25/navy-cancels-constellation-class-frigate-program-considering-new-small-surface-combatants"},
+      {b:"CBO",t:"CBO Says Navy Underestimated First Frigate Cost by 40%",y:"2020",u:"https://news.usni.org/2020/10/14/cbo-says-navy-underestimated-cost-of-first-frigate-by-40-percent"},
+      {b:"CRS",t:"Navy Constellation (FFG-62) Class Frigate Program (R44972)",y:"2025",u:"https://www.congress.gov/crs-product/R44972"},
+    ],
+  },
+  {
+    id:"sentinel", rn:"VI", tab:"Sentinel",
+    title:"Sentinel ICBM",
+    nick:"The Museum's Namesake — the live, ongoing Nunn-McCurdy critical breach the building is named for.",
+    stamps:[{t:"Critical Breach",k:""},{t:"+81% APUC",k:""},{t:"Milestone B Rescinded",k:"ink"}],
+    meter:{label:"LGM-35A SENTINEL — UNIT-COST GROWTH (DoD, 2024)", read:"+81%", pct:81},
+    promised:[
+      {k:"Cost (Sept 2020 baseline)",v:"~$77.7B; ~$118M average procurement unit cost"},
+      {k:"Scope",v:"659 missiles; recapitalize 450 silos / 400 deployed across five states"},
+      {k:"Key assumption",v:"reuse the existing Minuteman III silos"},
+      {k:"IOC",v:"~2029–2030"},
+    ],
+    delivered:[
+      {k:"Unit cost",v:"~$118M → <b>~$214M (+81%)</b> before a single missile flew → Nunn-McCurdy critical breach"},
+      {k:"Total acquisition",v:"~$77.7B → <b>~$140.9B</b>"},
+      {k:"The driver",v:"the 55-year-old silos <b>can't be reused</b>; ~450 <b>new</b> silos must be dug — cost concentrated in the ground segment"},
+      {k:"Milestone B",v:"<b>rescinded</b> July 2024; program restructured, new Milestone B expected late 2026"},
+      {k:"First flight test",v:"Air Force targets ~2027; <b>GAO assesses ~March 2028</b>"},
+      {k:"Stopgap",v:"Minuteman III may now soldier on toward 2050"},
+    ],
+    quote:{t:"This certification does not indicate business as usual.", note:"USD(A&S) LaPlante, 8 July 2024 — reveal", cite:"DoD certified Sentinel to continue, then rescinded its Milestone B."},
+    headline:"Sentinel's average procurement unit cost <b>roughly doubled before a single missile flew</b> — from ~$118M to ~$214M (+81%), pushing total cost from ~$77.7B to ~$140.9B and triggering a critical breach. The cause: the Air Force discovered it could not reuse the 55-year-old Minuteman III silos, and must dig <b>~450 new ones</b>.",
+    china:"While the U.S. spent four years discovering it had mis-measured its own silos, China poured roughly <b>320 new ICBM silos</b> across three desert fields — Yumen, Hami, and a third near Ordos — since 2021, and is on track to field <b>1,000+ deployed warheads by 2030</b> (DoD CMPR). The pacing threat built the silo farms; the United States is still finalizing the design of one launch facility.",
+    sources:[
+      {b:"GAO",t:"ICBM Modernization: Critical Risks to Sentinel (GAO-25-108466)",y:"2025",u:"https://www.gao.gov/products/gao-25-108466"},
+      {b:"DefNews",t:"Pentagon Keeps Commitment to Sentinel as Costs Balloon",y:"2024",u:"https://www.defensenews.com/air/2024/07/08/pentagon-keeps-commitment-to-sentinel-nuclear-missile-as-costs-balloon/"},
+      {b:"misc",t:"Air & Space Forces — Sentinel Survives Review, Cost Jumps 81%",y:"2024",u:"https://www.airandspaceforces.com/sentinel-icbm-pentagon-review-result-cost/"},
+      {b:"misc",t:"Defense One — Sentinel Needs Brand-New Silos, Air Force Says",y:"2025",u:"https://www.defenseone.com/technology/2025/05/sentinel-icbm-program-needs-brand-new-silos-air-force-says/"},
+      {b:"misc",t:"FAS — The 2024 DoD China Military Power Report",y:"2024",u:"https://fas.org/publication/the-2024-dod-china-military-power-report/"},
+    ],
+  },
+  {
+    id:"lrasm", rn:"VII", tab:"LRASM",
+    title:"Long-Range Anti-Ship Missile",
+    nick:"The Seven-Day War Chest — the marquee weapon for the Pacific fight runs dry in a week.",
+    stamps:[{t:"Inventory: 7 Days",k:""}],
+    meter:{label:"LRASM — GLOBAL INVENTORY ENDURANCE (CSIS wargame)", read:"GONE IN 7 DAYS", pct:"max"},
+    isMag:true,
+    promised:[
+      {k:"Capability",v:"a stealthy, autonomous 600+ km anti-ship cruise missile (~$3.24M/round) to sink the PLA Navy from outside its air-defense umbrella"},
+      {k:"The implicit promise",v:"a magazine deep enough to actually fight a Taiwan war"},
+    ],
+    delivered:[
+      {k:"Wargame result",v:"in <b>every one of 24 iterations</b>, the U.S. burned its entire global LRASM inventory (~450) within the <b>first week</b>"},
+      {k:"Whole-war burn",v:"~5,000 long-range precision missiles in 3–4 weeks; JASSM-ER (~3,650) didn't run low until week 3–4"},
+      {k:"Replacement",v:"production lead times “generally <b>two years</b>” — nothing fired could be replaced before the war ended"},
+      {k:"Launch platforms",v:"certified only on the B-1B and F/A-18E/F"},
+    ],
+    quote:{t:"In every iteration, the United States expended its entire global inventory of LRASMs (about 450 missiles) within the first week of the conflict.", note:"CSIS, “The First Battle of the Next War,” Jan 2023 — reveal", cite:"Verified verbatim against the primary CSIS PDF, p. 89."},
+    headline:"In <b>all 24 iterations</b> of CSIS's 2023 Taiwan-invasion wargame, the United States expended its <b>entire global inventory of long-range anti-ship missiles — about 450 — within the first week</b>. With ~two-year production lead times, not one could be replaced before the fighting ended.",
+    china:"Per the 2024 China Military Power Report, the PLA Rocket Force fields roughly <b>900 short-range, 1,300 medium-range, 500 intermediate-range, and ~400 intercontinental</b> ballistic missiles — plus a dedicated anti-ship family (DF-21D, DF-26, DF-17, DF-27, and the YJ-21 test-fired from a Type 055). And the burn rate isn't hypothetical: CSIS reports the 2025–26 Iran campaign ran 39 days against 13,000+ targets, expending 1,000+ Tomahawks and a large share of the prewar JASSM inventory. The U.S. shoots its quiver in a week; China reloads from a magazine.",
+    sources:[
+      {b:"CSIS",t:"The First Battle of the Next War: Wargaming a Chinese Invasion of Taiwan",y:"2023",u:"https://csis-website-prod.s3.amazonaws.com/s3fs-public/publication/230109_Cancian_FirstBattle_NextWar.pdf"},
+      {b:"misc",t:"Air & Space Forces — Lockheed Looks to Boost LRASM Production",y:"2024",u:"https://www.airandspaceforces.com/lockheed-martin-double-lrasm-production/"},
+      {b:"misc",t:"FAS — 2024 DoD China Military Power Report",y:"2024",u:"https://fas.org/publication/the-2024-dod-china-military-power-report/"},
+      {b:"CSIS",t:"Last Rounds? Status of Key Munitions at the Iran War Ceasefire",y:"2026",u:"https://www.csis.org/analysis/last-rounds-status-key-munitions-iran-war-ceasefire"},
+    ],
+  },
+  {
+    id:"shipbuilding", rn:"VIII", tab:"Shipbuilding",
+    title:"U.S. Navy Shipbuilding",
+    nick:"The 232-to-1 Navy — not one program's breach, but the breach of the system itself.",
+    stamps:[{t:"≥230 : 1",k:""},{t:"No Growth Since 2003",k:"ink"}],
+    meter:{label:"PRC : US SHIPBUILDING CAPACITY (ONI, 2023 est.)", read:"≥ 230 : 1", pct:"max", flip:true},
+    promised:[
+      {k:"Fleet goal",v:"a 355-ship battle force — made U.S. law in 2017 (no enforcement); re-set to 381 + 134 unmanned in 2024"},
+      {k:"The plan",v:"a 30-year shipbuilding plan promising sustained growth — issued every year since 2003"},
+    ],
+    delivered:[
+      {k:"Fleet today",v:"<b>296 battle-force ships</b> (Sept 2024) — GAO: “no more ships today than… in 2003,” despite budgets nearly doubling"},
+      {k:"Near-term",v:"CBO projects the fleet <b>falls to 283 by 2027</b> before any growth"},
+      {k:"Every program late",v:"Constellation ~3 yrs; Virginia at ~60% of the 2/yr goal (<b>1.13 boats/yr</b> vs 2.0, testified by RADM Rucker; 2.33 needed for AUKUS)"},
+      {k:"The base",v:"only <b>7 private shipyards</b> still build battle-force ships; 17 have closed in 50 years"},
+    ],
+    quote:{t:"The Navy has no more ships today than when it released its first 30-year shipbuilding plan in 2003.", note:"GAO, 2025 — reveal", cite:"GAO-25-108136, “A Generational Imperative for Systemic Change.”"},
+    headline:"A 2023 unclassified ONI briefing slide — authenticated by the Navy, which calls it a non-definitive “living document” — assessed Chinese shipbuilding capacity at roughly <b>23.25 million tons against under 100,000 for the United States: more than 230 to 1</b>. CSIS corroborates “over 230 times,” and notes Jiangnan Shipyard alone exceeds all U.S. shipyards combined.",
+    china:"China builds <b>more than half</b> the world's commercial tonnage (50.2% of completions in 2023, up from ~5% in 1999) — dual-use surge capacity the U.S. structurally lacks. Its navy, already the world's largest at <b>370+ ships</b>, is projected to reach 435 by 2030. This is the exhibit that explains the seven before it: the others are symptoms; this is the disease.",
+    sources:[
+      {b:"GAO",t:"Navy Shipbuilding: A Generational Imperative (GAO-25-108136)",y:"2025",u:"https://files.gao.gov/reports/GAO-25-108136/index.html"},
+      {b:"CRS",t:"Navy Force Structure and Shipbuilding Plans (RL32665)",y:"2025",u:"https://www.congress.gov/crs-product/RL32665"},
+      {b:"CBO",t:"An Analysis of the Navy's 2025 Shipbuilding Plan",y:"2025",u:"https://www.cbo.gov/publication/60732"},
+      {b:"CSIS",t:"The Threat of China's Shipbuilding Empire",y:"2024",u:"https://www.csis.org/analysis/threat-chinas-shipbuilding-empire"},
+      {b:"misc",t:"The War Zone — Alarming ONI Slide on China's Shipbuilding Capacity",y:"2023",u:"https://www.twz.com/alarming-navy-intel-slide-warns-of-chinas-200-times-greater-shipbuilding-capacity"},
+    ],
+  },
+];
+
+/* ---------- render ---------- */
+const bodyClass = b => (b==="CSIS"?"csis":b==="DOTE"?"dote":"");
+const esc = s => s;
+
+function rowHTML(r){ return `<span class="row"><span class="k">${r.k}</span><span class="v">${r.v}</span></span>`; }
+
+function magHTML(){
+  let ticks="";
+  for(let i=0;i<450;i++) ticks+=`<span class="tk" data-i="${i}"></span>`;
+  return `
+  <div class="mag" id="magViz">
+    <div class="mag-h"><span class="t">U.S. Global LRASM Inventory</span><span class="day" id="magDay">DAY 0 · 450 ready</span></div>
+    <div class="mag-sub">Each mark is one missile. CSIS 2023 Taiwan wargame, averaged across 24 iterations.</div>
+    <div class="tally" id="magTally" aria-hidden="true">${ticks}</div>
+    <div class="mag-foot">By <b>Day 7</b>: inventory exhausted. Replacement lead time: <b>~2 years</b>.</div>
+    <div class="plarf">FOR SCALE — PLA Rocket Force ballistic missiles (≈3,100, home-soil production):<span class="blk"></span></div>
+  </div>`;
+}
+
+function exhibitHTML(e,idx){
+  const stamps = e.stamps.map(s=>`<span class="stamp sm ${s.k}">${s.t}</span>`).join("");
+  const promised = e.promised.map(rowHTML).join("");
+  const delivered = e.delivered.map(rowHTML).join("");
+  const sources = e.sources.map(s=>`<div class="srcrow"><span class="body ${bodyClass(s.b)}">${s.b}</span><span><a href="${s.u}" target="_blank" rel="noopener">${s.t}</a> <span class="yr">· ${s.y}</span></span></div>`).join("");
+  const quote = e.quote ? `<div class="quote"><span class="rdnote">${e.quote.note}</span>“<span class="redact">${e.quote.t}</span>”<cite>${e.quote.cite}</cite></div>` : "";
+  return `
+  <section class="sect exh" id="${e.id}" data-idx="${idx}"
+      data-mlabel="${e.meter.label}" data-mread="${e.meter.read}" data-mpct="${e.meter.pct}" data-flip="${e.meter.flip?1:0}">
+    <div class="wrap">
+      <div class="exh-head">
+        <span class="exh-no">EXHIBIT ${e.rn}</span>
+        <h2>${e.title}</h2>
+        <div class="stamps">${stamps}</div>
+      </div>
+      <p class="nick">${e.nick}</p>
+      <div class="diptych">
+        <div class="col p"><div class="col-h">◄ Promised</div>${promised}</div>
+        <div class="col d"><div class="col-h">Delivered ►</div>${delivered}</div>
+      </div>
+      <div class="headline"><span class="hl-tag">The figure on the wall</span>${e.headline}</div>
+      ${e.isMag?magHTML():""}
+      ${quote}
+      <div class="china"><div class="ch-h">The China contrast</div><p>${e.china}</p></div>
+      <details class="sources"><summary>Sources — verify it yourself</summary><div class="srclist">${sources}</div></details>
+      <div class="doc-ctrl"><span>ACC. 2026-NMC-001 · EXHIBIT ${e.rn}</span><span>${e.title.toUpperCase()}</span></div>
+    </div>
+  </section>`;
+}
+
+document.getElementById("exhibits").innerHTML = EXHIBITS.map(exhibitHTML).join("");
+
+/* tabs */
+document.getElementById("tabsIn").innerHTML =
+  `<a class="tab" href="#top"><span class="rn">§</span>Cover</a>` +
+  EXHIBITS.map(e=>`<a class="tab" href="#${e.id}" data-tab="${e.id}"><span class="rn">${e.rn}</span>${e.tab}</a>`).join("");
+
+/* ---------- breach meter + scrollspy ---------- */
+const fill = document.getElementById("meterFill");
+const read = document.getElementById("meterRead");
+const tag  = document.getElementById("meterTag");
+const tabs = [...document.querySelectorAll(".tab")];
+
+function pctToWidth(p){ return Math.min(100, p/1.5); }   // +25% critical → 16.7% width; big overruns fill the red zone
+
+function setMeter(label,readout,pct,flip){
+  if(pct==="max" || flip){
+    fill.style.width="100%"; fill.className="meter-fill crit";
+    read.textContent=readout; read.classList.add("hot");
+  }else{
+    const p=Number(pct);
+    fill.style.width=pctToWidth(p)+"%";
+    fill.className="meter-fill "+(p>=25?"crit":p>=15?"sig":"");
+    read.textContent=readout;
+    read.classList.toggle("hot",p>=25);
+  }
+  tag.innerHTML="<b>BREACH METER</b> · "+label;
+}
+function resetMeter(){
+  fill.style.width="0%"; fill.className="meter-fill"; read.textContent="+0%"; read.classList.remove("hot");
+  tag.innerHTML="<b>BREACH METER</b> · AWAITING FIRST EXHIBIT";
+}
+
+const exhibitSections=[...document.querySelectorAll(".exh")];
+const io=new IntersectionObserver((entries)=>{
+  // pick the exhibit whose center is nearest the upper-middle of the viewport
+  let best=null,bestDist=1e9;
+  exhibitSections.forEach(sec=>{
+    const r=sec.getBoundingClientRect();
+    const anchor=window.innerHeight*0.42;
+    if(r.top<window.innerHeight && r.bottom>0){
+      const d=Math.abs(r.top - anchor);
+      if(d<bestDist){bestDist=d;best=sec;}
+    }
+  });
+  if(best){
+    setMeter(best.dataset.mlabel,best.dataset.mread,best.dataset.mpct,best.dataset.flip==="1");
+    const id=best.id;
+    tabs.forEach(t=>t.classList.toggle("on",t.dataset.tab===id));
+  }else if(window.scrollY < window.innerHeight*0.6){
+    resetMeter(); tabs.forEach(t=>t.classList.remove("on"));
+  }
+},{threshold:[0,.15,.3,.6],rootMargin:"-30% 0px -40% 0px"});
+exhibitSections.forEach(s=>io.observe(s));
+window.addEventListener("scroll",()=>{ if(window.scrollY<window.innerHeight*0.6){resetMeter();tabs.forEach(t=>t.classList.remove("on"));} },{passive:true});
+
+/* ---------- redaction tap reveal (touch) ---------- */
+document.addEventListener("click",ev=>{
+  const r=ev.target.closest(".redact");
+  if(r){ r.classList.toggle("on"); }
+});
+document.querySelectorAll(".redact").forEach(r=>{ r.tabIndex=0; r.setAttribute("role","button");
+  r.addEventListener("keydown",e=>{ if(e.key==="Enter"||e.key===" "){e.preventDefault();r.classList.toggle("on");} });
+});
+
+/* ---------- LRASM magazine drain ---------- */
+const reduce = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+const mag=document.getElementById("magViz");
+if(mag){
+  const tally=document.getElementById("magTally");
+  const dayEl=document.getElementById("magDay");
+  const marks=[...tally.children];
+  let played=false;
+  const drain=()=>{
+    if(played)return; played=true;
+    if(reduce){ marks.forEach(m=>m.classList.add("spent")); dayEl.textContent="DAY 7 · 0 ready · inventory exhausted"; return; }
+    let day=0;
+    const perDay=Math.ceil(450/7);
+    const step=()=>{
+      day++;
+      const upto=Math.min(450,day*perDay);
+      for(let i=(day-1)*perDay;i<upto;i++) if(marks[i]) marks[i].classList.add("spent");
+      const left=Math.max(0,450-upto);
+      dayEl.textContent= left>0 ? `DAY ${day} · ${left} ready` : `DAY 7 · 0 ready · inventory exhausted`;
+      if(day<7) setTimeout(step,560);
+    };
+    setTimeout(step,400);
+  };
+  new IntersectionObserver((es,obs)=>{ es.forEach(e=>{ if(e.isIntersecting){drain();obs.disconnect();} }); },{threshold:.45}).observe(mag);
+}
+</script>
+</body>
+</html>
